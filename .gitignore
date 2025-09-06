@@ -1,0 +1,5 @@
+/__pycache__
+/routes/__pycache__
+/functions/__pycache__
+.venv
+database.db
