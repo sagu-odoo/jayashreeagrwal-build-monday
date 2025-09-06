@@ -23,6 +23,7 @@ class User(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     username: str = Field(index=True, unique=True, min_length=3, max_length=50)
     hashed_password: str
+    visibleUsername: str = Field(description="The name of the user")
 
     projects_as_admin: List["Project"] = Relationship(
         back_populates="admin_user",

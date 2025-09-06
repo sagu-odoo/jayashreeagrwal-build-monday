@@ -5,14 +5,15 @@ from functions.database import User
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def get_current_user(authorization: str = Header(..., description="The JWT token from the frontend")):
+def get_current_user(authorization: str = Header(..., description="The middleware")):
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Invalid or missing token.")
 
-    jsonRequestBody = authorization.split(" ")
+    jsonRequestBody = authorization.partition(" ")
     try:
-        userProfile = json.loads(jsonRequestBody[1])
-        return User(id=userProfile["id"], username=userProfile["username"], hashed_password="hashed_password")
+        userProfile = json.loads(jsonRequestBody[2])
+        print(userProfile["id"])
+        return User(id=userProfile["id"], username=userProfile["userName"], hashed_password="hashed_password")
     except Exception as e :
         raise HTTPException(status_code=401, detail="Invalid User Data")
 
