@@ -52,7 +52,7 @@ def register_user(
     session: Session = Depends(get_session)
     ):
     """
-    Retrieve all projects that the current user is a member of.
+    Retrieve all projects
     """
     projects = session.exec(
         select(Project)
